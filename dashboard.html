@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Pioneer Software Solutions Pvt. Ltd.</title>
+<link rel="shortcut icon" href="Header.png" type="image/x-icon">
+
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #3a6f8a;
+    --sky: #5996AB;
+    --sky-light: #e8f4f8;
+    --sky-mid: #a0c8d8;
+    --red: #d32f2f;
+    --light: #edf4f8;
+    --white: #ffffff;
+    --text: #1a2535;
+    --muted: #4a6a7a;
+    --border: #b0d0dc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: #eef3f6;
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── TOP NAV ── */
+  .topnav {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--sky) 100%);
+    height: 60px; padding: 0 36px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,80,120,0.25);
+    overflow: hidden;
+  }
+  .topnav::after {
+    content: 'PIONEER';
+    position: absolute; right: -20px; top: -10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 80px; font-weight: 900;
+    color: rgba(255,255,255,0.06); line-height: 1;
+    pointer-events: none;
+  }
+  .nav-left { display: flex; align-items: center; gap: 14px; }
+  .nav-logo img {
+    height: 32px; object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+  .nav-sep { width: 1px; height: 28px; background: rgba(255,255,255,0.3); }
+  .nav-title {
+    font-size: 13px; font-weight: 700; color: white; letter-spacing: 0.04em;
+    line-height: 1.4;
+  }
+  .nav-title small {
+    display: block; font-size: 9px; font-weight: 400;
+    color: rgba(255,255,255,0.7); letter-spacing: 0.1em; text-transform: uppercase;
+  }
+
+  .nav-right { display: flex; align-items: center; gap: 18px; position: relative; z-index: 10; }
+  .nav-user {
+    display: flex; align-items: center; gap: 9px;
+  }
+  .nav-avatar {
+    width: 32px; height: 32px; background: rgba(255,255,255,0.22);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; color: white;
+    border: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .nav-user-info { text-align: right; }
+  .nav-user-info strong { display: block; font-size: 11px; color: white; font-weight: 700; }
+  .nav-user-info span { font-size: 9.5px; color: rgba(255,255,255,0.7); }
+  .btn-logout {
+    background: rgba(255,255,255,0.15); color: white; border: 1.5px solid rgba(255,255,255,0.35);
+    padding: 6px 16px; font-family: 'Barlow', sans-serif; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-logout:hover { background: rgba(255,255,255,0.25); }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 1100px; margin: 0 auto; padding: 36px 24px 60px; }
+
+  /* ── WELCOME STRIP ── */
+  .welcome-strip {
+    background: white;
+    border-left: 5px solid var(--primary);
+    padding: 18px 28px;
+    margin-bottom: 30px;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,80,120,0.08);
+  }
+  .ws-left strong { display: block; font-size: 18px; font-weight: 800; color: var(--primary); }
+  .ws-left span { font-size: 12px; color: var(--muted); }
+  .ws-right { font-size: 11px; color: var(--muted); text-align: right; }
+  .ws-right strong { display: block; color: var(--text); font-size: 12px; }
+
+  /* ── STAT CARDS ── */
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 30px; }
+
+  .stat-card {
+    background: white;
+    padding: 22px 24px;
+    position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,80,120,0.09);
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.5s ease both;
+  }
+  .stat-card:nth-child(1) { animation-delay: 0.05s; }
+  .stat-card:nth-child(2) { animation-delay: 0.12s; }
+  .stat-card:nth-child(3) { animation-delay: 0.19s; }
+  .stat-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(0,80,120,0.15); }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 4px; height: 100%; background: var(--sky);
+  }
+  .stat-card.red::before { background: var(--red); }
+  .stat-card.green::before { background: #2e7d32; }
+
+  .sc-icon {
+    width: 44px; height: 44px;
+    background: var(--sky-light);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 14px;
+  }
+  .sc-icon svg { width: 22px; height: 22px; stroke: var(--primary); }
+  .stat-card.red .sc-icon { background: #fff5f5; }
+  .stat-card.red .sc-icon svg { stroke: var(--red); }
+  .stat-card.green .sc-icon { background: #f1f8f1; }
+  .stat-card.green .sc-icon svg { stroke: #2e7d32; }
+
+  .sc-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 38px; font-weight: 900; color: var(--primary); line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-card.red .sc-val { color: var(--red); }
+  .stat-card.green .sc-val { color: #2e7d32; }
+  .sc-label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* 3D card effect */
+  .stat-card {
+    perspective: 600px;
+    transform-style: preserve-3d;
+  }
+  .stat-card:hover {
+    transform: translateY(-4px) rotateX(2deg);
+  }
+
+  /* ── SECTION HEADING ── */
+  .sec-head {
+    font-size: 11px; font-weight: 700; color: var(--primary);
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-bottom: 14px; padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .sec-head svg { width: 15px; height: 15px; stroke: var(--sky); }
+  .sec-head::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(90deg, var(--border), transparent);
+    margin-left: 8px;
+  }
+
+  /* ── QUOTATION CARDS ── */
+  .quotations-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 18px; margin-bottom: 30px;
+  }
+
+  .quot-card {
+    background: white;
+    box-shadow: 0 4px 20px rgba(0,80,120,0.09);
+    overflow: hidden; position: relative;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeIn 0.5s ease both;
+    display: flex; flex-direction: column;
+    transform-style: preserve-3d;
+  }
+  .quot-card:nth-child(1) { animation-delay: 0.22s; }
+  .quot-card:nth-child(2) { animation-delay: 0.30s; }
+  .quot-card:hover {
+    transform: translateY(-4px) rotateX(1.5deg) rotateY(-1deg);
+    box-shadow: 0 16px 40px rgba(0,80,120,0.16);
+  }
+
+  .qc-header {
+    background: linear-gradient(135deg, var(--primary), var(--sky));
+    padding: 22px 24px 18px;
+    position: relative; overflow: hidden;
+  }
+  .qc-header.red-grad { background: linear-gradient(135deg, #b71c1c, var(--red)); }
+  .qc-header::after {
+    content: 'Q'; font-family: 'Barlow Condensed', sans-serif;
+    font-size: 100px; font-weight: 900; color: rgba(255,255,255,0.08);
+    position: absolute; right: -10px; bottom: -18px; line-height: 1;
+    pointer-events: none;
+  }
+  .qc-badge {
+    display: inline-block;
+    font-size: 9px; font-weight: 700; letter-spacing: 0.16em;
+    text-transform: uppercase; color: white;
+    background: rgba(255,255,255,0.18); padding: 3px 10px;
+    margin-bottom: 10px;
+  }
+  .qc-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px; font-weight: 900; color: white;
+    letter-spacing: -0.01em; margin-bottom: 4px;
+  }
+  .qc-sub { font-size: 11px; color: rgba(255,255,255,0.78); }
+
+  .qc-body { padding: 20px 24px; flex: 1; }
+  .qc-desc { font-size: 12px; line-height: 1.75; color: #445; margin-bottom: 18px; }
+
+  .qc-meta { display: flex; gap: 14px; margin-bottom: 18px; }
+  .qc-meta-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+  .qc-meta-item svg { width: 13px; height: 13px; stroke: var(--sky); flex-shrink: 0; }
+
+  .btn-open {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%;
+    padding: 11px 20px;
+    background: var(--primary); color: white;
+    border: none; cursor: pointer;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .btn-open::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(255,255,255,0);
+    transition: background 0.2s;
+  }
+  .btn-open:hover { background: #2d5a70; }
+  .btn-open.red { background: var(--red); }
+  .btn-open.red:hover { background: #b71c1c; }
+  .btn-open svg { width: 16px; height: 16px; stroke: white; }
+
+  /* ── INFO BOX ── */
+  .info-strip {
+    background: white;
+    border-left: 4px solid var(--sky);
+    padding: 16px 22px;
+    font-size: 11.5px; line-height: 1.8; color: #3a4a60;
+    box-shadow: 0 2px 10px rgba(0,80,120,0.07);
+    margin-bottom: 30px;
+    animation: fadeIn 0.5s ease 0.35s both;
+  }
+  .info-strip strong { color: var(--primary); font-weight: 700; }
+
+  /* ── CONTACT FOOTER ── */
+  .contact-footer {
+    background: linear-gradient(135deg, var(--primary), #1a3d52);
+    color: white; padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+    animation: fadeIn 0.5s ease 0.4s both;
+    box-shadow: 0 4px 20px rgba(0,80,120,0.15);
+  }
+  .cf-left strong { font-size: 13px; font-weight: 800; display: block; margin-bottom: 8px; }
+  .cf-row { display: flex; align-items: center; gap: 8px; font-size: 11px; margin-bottom: 4px; }
+  .cf-row svg { width: 13px; height: 13px; stroke: rgba(255,255,255,0.75); }
+  .cf-right { text-align: right; }
+  .cf-right span { font-size: 10px; color: rgba(255,255,255,0.65); display: block; }
+  .cf-right a { color: rgba(255,255,255,0.9); text-decoration: none; font-size: 12px; font-weight: 600; }
+
+  /* ICONS inline SVG helper */
+  .ico { display: inline-block; vertical-align: middle; }
+</style>
+</head>
+<body>
+
+<!-- AUTH GUARD -->
+<script>
+  (function () {
+    var auth = sessionStorage.getItem('pioneer_auth');
+    if (!auth) { window.location.href = 'login.html'; }
+    else {
+      var data = JSON.parse(auth);
+      // session expires after 4 hours
+      if (Date.now() - data.time > 4 * 60 * 60 * 1000) {
+        sessionStorage.removeItem('pioneer_auth');
+        window.location.href = 'login.html';
+      }
+    }
+  })();
+</script>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="nav-left">
+    <div class="nav-logo">
+      <img src="/Header.png" alt="Pioneer Logo" onerror="this.style.opacity='0'">
+    </div>
+    <div class="nav-sep"></div>
+    <div class="nav-title">
+      Pioneer Software Solutions Pvt. Ltd.
+      <small>Quotation Dashboard &mdash; Internal Portal</small>
+    </div>
+  </div>
+  <div class="nav-right">
+    <div class="nav-user">
+      <div class="nav-user-info">
+        <strong id="navUserEmail">admin@pioneersoftware.com.np</strong>
+        <span>Administrator</span>
+      </div>
+      <div class="nav-avatar">A</div>
+    </div>
+    <button class="btn-logout" onclick="logout()">Sign Out</button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Welcome -->
+  <div class="welcome-strip">
+    <div class="ws-left">
+      <strong>Welcome back, Pioneer Team 👋</strong>
+      <span>Access and share quotations for your clients below.</span>
+    </div>
+    <div class="ws-right">
+      <strong id="dateStr"></strong>
+      <span>Pioneer Software Solutions Pvt. Ltd.</span>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="sc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+      </div>
+      <div class="sc-val">2</div>
+      <div class="sc-label">Active Quotations</div>
+    </div>
+    <div class="stat-card red">
+      <div class="sc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+          <line x1="1" y1="10" x2="23" y2="10"/>
+        </svg>
+      </div>
+      <div class="sc-val">EasyBill</div>
+      <div class="sc-label">Featured Product</div>
+    </div>
+    <div class="stat-card green">
+      <div class="sc-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+        </svg>
+      </div>
+      <div class="sc-val">Live</div>
+      <div class="sc-label">System Status</div>
+    </div>
+  </div>
+
+  <!-- Get Quotations heading -->
+  <div class="sec-head">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
+      <rect x="9" y="3" width="6" height="4" rx="1"/>
+    </svg>
+    Get Quotations
+  </div>
+
+  <!-- Quotation Cards -->
+  <div class="quotations-grid">
+
+    <!-- EasyBill -->
+    <div class="quot-card">
+      <div class="qc-header">
+        <div class="qc-badge">Billing Software</div>
+        <div class="qc-name">EasyBill Quotation</div>
+        <div class="qc-sub">Single User &bull; Multi User &bull; Multi-Vertical</div>
+      </div>
+      <div class="qc-body">
+        <p class="qc-desc">
+          Complete financial quotation for EasyBill billing management software. Includes Single User and Multi User edition pricing, feature comparison, key modules, terms &amp; conditions, and full product overview for client presentations.
+        </p>
+        <div class="qc-meta">
+          <div class="qc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            9 Pages
+          </div>
+          <div class="qc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"/>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+            </svg>
+            NPR 36,000 – 60,000
+          </div>
+          <div class="qc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            IRD Compliant
+          </div>
+        </div>
+        <a class="btn-open" href="EasyBill_Quotation.html" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Open EasyBill Quotation
+        </a>
+      </div>
+    </div>
+
+    <!-- Tally Prime -->
+    <div class="quot-card">
+      <div class="qc-header red-grad">
+        <div class="qc-badge">Accounting Software</div>
+        <div class="qc-name">Tally Prime Quotation</div>
+        <div class="qc-sub">Silver &bull; Gold &bull; Enterprise Editions</div>
+      </div>
+      <div class="qc-body">
+        <p class="qc-desc">
+          Official financial quotation for Tally Prime accounting software. Covers Silver and Gold edition licensing, key features including GST/VAT compliance, payroll, inventory management, and full pricing with terms for client distribution.
+        </p>
+        <div class="qc-meta">
+          <div class="qc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <polyline points="12 6 12 12 16 14"/>
+            </svg>
+            Multi-Page
+          </div>
+          <div class="qc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            Single &amp; Multi PC
+          </div>
+          <div class="qc-meta-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+            VAT / GST Ready
+          </div>
+        </div>
+        <a class="btn-open red" href="TallyPrime_Quotation.html" target="_blank">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+          Open Tally Prime Quotation
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Info strip -->
+  <div class="info-strip">
+    <strong>📌 Note for Staff:</strong> The quotation files above open in a new tab.
+    Update <code>EasyBill_Quotation.html</code> and <code>TallyPrime_Quotation.html</code> manually in the same folder as this dashboard to keep quotations current.
+    Press <strong>Alt + Q</strong> inside a quotation page to enter inline edit mode.
+  </div>
+
+  <!-- Contact footer -->
+  <div class="contact-footer">
+    <div class="cf-left">
+      <strong>Pioneer Software Solutions Pvt. Ltd.</strong>
+      <div class="cf-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        Naag Pokhari, Kathmandu, Nepal
+      </div>
+      <div class="cf-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.6 3.45 2 2 0 0 1 3.58 1.27h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.75a16 16 0 0 0 6 6l1.06-.87a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.73 16"/>
+        </svg>
+        +977-1-4533234 / 4533434 / 4533331
+      </div>
+      <div class="cf-row">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,12 2,6"/>
+        </svg>
+        info@pioneersoftware.com.np
+      </div>
+    </div>
+    <div class="cf-right">
+      <span>© 2025 Pioneer Software Solutions Pvt. Ltd.</span>
+      <a href="https://www.pioneersoftware.com.np" target="_blank">www.pioneersoftware.com.np</a>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+  // Show user email in nav
+  (function () {
+    var auth = sessionStorage.getItem('pioneer_auth');
+    if (auth) {
+      var data = JSON.parse(auth);
+      document.getElementById('navUserEmail').textContent = data.email;
+    }
+  })();
+
+  // Date
+  (function () {
+    var d = new Date();
+    var opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('dateStr').textContent = d.toLocaleDateString('en-US', opts);
+  })();
+
+  function logout() {
+    sessionStorage.removeItem('pioneer_auth');
+    window.location.href = 'index.html';
+  }
+</script>
+<script src="console.js"></script>
+</body>
+</html>

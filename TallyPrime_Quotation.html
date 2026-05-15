@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Quotation – TallyPrime | Pioneer Software Solutions Pvt. Ltd.</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  :root {
+    --primary: #0077c8;
+    --sky: #00aaff;
+    --sky-light: #e0f4ff;
+    --sky-mid: #b3e0f7;
+    --red: #d32f2f;
+    --light: #eaf6ff;
+    --white: #ffffff;
+    --text: #1a2535;
+    --muted: #5a7a9a;
+    --border: #b8d9f0;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Barlow', sans-serif; background: #ffffff; color: var(--text); }
+
+  .page {
+    width: 794px; margin: 32px auto; background: var(--white);
+    box-shadow: 0 6px 36px rgba(0,100,180,0.18);
+    page-break-after: always; position: relative; overflow: hidden;
+  }
+
+  /* U-SHAPE header decoration */
+  .u-shape {
+    position: absolute;
+    top: 0; right: 60px;
+    width: 110px; height: 54px;
+    background: var(--sky);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 80% 100%, 80% 30%, 20% 30%, 20% 100%, 0 100%);
+    z-index: 10;
+    opacity: 0.85;
+  }
+  .u-shape-sm {
+    position: absolute;
+    top: 0; right: 52px;
+    width: 90px; height: 40px;
+    background: var(--primary);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 78% 100%, 78% 28%, 22% 28%, 22% 100%, 0 100%);
+    z-index: 11;
+    opacity: 0.7;
+  }
+
+  /* COVER */
+  .cover { height: 1123px; background: linear-gradient(160deg, #eaf6ff 0%, #ffffff 55%, #e0f0fa 100%); display: flex; flex-direction: column; position: relative; }
+  .cover-stripe-left { position:absolute;top:0;left:0;width:120px;height:100%;background:repeating-linear-gradient(-55deg,transparent,transparent 7px,rgba(0,120,200,0.05) 7px,rgba(0,120,200,0.05) 9px); }
+  .cover-stripe-right { position:absolute;top:0;right:0;width:120px;height:100%;background:repeating-linear-gradient(55deg,transparent,transparent 7px,rgba(0,120,200,0.05) 7px,rgba(0,120,200,0.05) 9px); }
+  .cover-corner-tr { position:absolute;top:0;right:0;width:220px;height:220px;background:linear-gradient(135deg,var(--sky),var(--primary));clip-path:polygon(100% 0,100% 100%,0 0); }
+  .cover-corner-bl { position:absolute;bottom:0;left:0;width:200px;height:200px;background:var(--red);clip-path:polygon(0 0,100% 100%,0 100%);opacity:.85; }
+  .cover-accent-dot { position:absolute;top:55px;right:55px;width:14px;height:14px;background:white;border-radius:50%;z-index:5; }
+
+  .cover-logo-bar { position:relative;z-index:2;padding:44px 60px 0;display:flex;align-items:center;gap:20px; }
+  .cover-logo-bar img.main-logo { height:52px;object-fit:contain; }
+  .cover-logo-fallback { display:none;font-size:20px;font-weight:800;color:var(--primary);letter-spacing:-0.02em; }
+  .cover-logo-fallback span { color:var(--red); }
+  .cover-company-name { font-size:13px;font-weight:700;color:var(--primary);letter-spacing:0.04em;line-height:1.4; }
+  .cover-company-name small { display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:0.08em;text-transform:uppercase; }
+
+  .cover-body { position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 60px;
+    /* FIX: Add bottom margin so cover-footer rises up and doesn't get clipped */
+    margin-bottom: 30px;
+  }
+  .cover-eyebrow { display:inline-block;background:linear-gradient(135deg,var(--red),#e57373);color:white;font-size:10.5px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;padding:6px 22px;margin-bottom:30px; }
+  .cover-h1 { font-family:'Barlow Condensed',sans-serif;font-size:88px;font-weight:900;line-height:.93;color:var(--primary);text-transform:uppercase;letter-spacing:-0.01em; }
+  .cover-h1 span { color:var(--red); }
+  .cover-divider { width:60px;height:4px;background:var(--sky);margin:28px auto; }
+  .cover-for-label { font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-bottom:18px; }
+
+  .cover-product-pill { display:inline-flex;align-items:center;gap:14px;background:var(--light);border:2px solid var(--sky-mid);padding:16px 30px; }
+  .tally-logo-img { height:36px;object-fit:contain; }
+  .tally-wordmark { font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:900;color:var(--primary);letter-spacing:-0.02em; }
+  .tally-wordmark span { color:var(--red); }
+  .cpp-sep { width:1px;height:34px;background:var(--border); }
+  .cpp-text strong { display:block;font-size:13px;font-weight:700;color:var(--primary);text-transform:uppercase;letter-spacing:.06em; }
+  .cpp-text small { font-size:10px;color:var(--muted); }
+
+  /* FIX: Cover footer — push up with margin-bottom, ensure full visibility */
+  .cover-footer {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 2px solid var(--border);
+    padding: 28px 60px;
+    /* KEY FIX: add bottom margin so footer content is not cut off in preview */
+    margin-bottom: 48px;
+    background: rgba(255,255,255,0.6);
+  }
+  .cf-block p { font-size:11px;line-height:1.75;color:#1a2535; }
+  .cf-block strong { display:block;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#1a2535;margin-bottom:6px; }
+  .cf-name { font-size:13px;font-weight:700;color:#1a2535 !important; }
+  .cf-block.right { text-align:right;border-left:2px solid var(--border);padding-left:28px; }
+
+  /* INNER PAGE */
+  .inner-page { min-height:1123px;position:relative;background:white; }
+  .pg-header { background:linear-gradient(90deg,var(--primary) 0%,var(--sky) 100%);padding:0 50px;display:flex;align-items:center;justify-content:space-between;height:64px;position:relative;overflow:hidden; }
+  .ph-left { display:flex;align-items:center;gap:12px; }
+  .pg-header img.hdr-logo { height:34px;object-fit:contain;filter:brightness(0) invert(1); }
+  .ph-sep { width:1px;height:30px;background:rgba(255,255,255,0.3); }
+  .ph-company-name { font-size:12px;font-weight:700;color:white;letter-spacing:0.04em; }
+  .ph-company-name small { display:block;font-size:9px;font-weight:400;color:rgba(255,255,255,0.7);letter-spacing:0.1em;text-transform:uppercase; }
+  .ph-right { font-size:10px;color:rgba(255,255,255,.9);text-align:right;line-height:1.6;position:relative;z-index:20; }
+
+  .pg-footer {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(90deg, var(--light) 0%, #d0edfb 100%);
+    border-top: 2px solid var(--border);
+    padding: 10px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 5;
+  }
+  .pf-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .pf-logo-box {
+    height: 32px;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .pf-logo-box img.footer-logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .pf-logo-svg-fallback {
+    display: none;
+    height: 32px;
+    align-items: center;
+    gap: 3px;
+  }
+  .pf-divider {
+    width: 1px;
+    height: 28px;
+    background: var(--border);
+    flex-shrink: 0;
+  }
+  .pf-left-text {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .pf-left-text small {
+    display: block;
+    font-size: 8px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pf-center {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pf-center img { height: 18px; object-fit: contain; }
+  .pf-brand { font-size: 9px; font-weight: 800; color: var(--primary); letter-spacing: 0.1em; text-transform: uppercase; }
+  .pf-right {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 20;
+  }
+  .pf-row { display:flex;align-items:center;gap:5px; }
+  .pf-row svg { width:11px;height:11px;stroke:var(--sky);flex-shrink:0; }
+  .pf-right .pf-row span { font-size: 10px; color: #1a2535; font-weight: 600; }
+
+  .pg-content { padding:24px 50px 70px; }
+
+  /* SECTION TITLES */
+  .sec-title { font-size:19px;font-weight:800;color:var(--primary);padding-bottom:8px;margin-bottom:14px;position:relative; }
+  .sec-title::after { content:'';position:absolute;bottom:0;left:0;width:44px;height:3px;background:var(--sky);border-radius:0; }
+  .sub-title { font-size:13px;font-weight:700;color:var(--primary);margin:16px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--border); }
+
+  .bp { font-size:12px;line-height:1.7;color:#3a4a60;font-weight:400;margin-bottom:10px; }
+
+  /* LETTER */
+  .letter-to { margin:8px 0 22px; }
+  .letter-to p { font-size:12.5px;line-height:1.7;color:var(--text); }
+  .letter-to .subj { font-weight:700;font-size:13px; }
+  .sig-wrap { margin-top:28px; }
+  .sig-img-box { width:150px;min-height:4px;display:flex;align-items:flex-end;margin-bottom:8px; }
+  .sig-img-box img { max-height:72px;max-width:150px;object-fit:contain; }
+  .sig-img-box img[style*="opacity:0.15"], .sig-img-box img[style*="opacity: 0.15"] { height:0;min-height:0; }
+  .sig-name { font-size:14px;font-weight:700;color:var(--text); }
+  .sig-role { font-size:11px;font-weight:600;color:var(--sky);margin-bottom:2px; }
+  .sig-info { font-size:10.5px;color:var(--muted);line-height:1.7; }
+
+  /* TOC */
+  .toc-wrap { margin-top:16px;border-left:3px solid var(--sky-mid); }
+  .toc-item { display:flex;align-items:center;padding:9px 18px;border-bottom:1px solid var(--border); }
+  .toc-num { width:30px;height:30px;background:var(--primary);color:white;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-right:14px; }
+  .toc-item.red .toc-num { background:var(--red); }
+  .toc-label { font-size:12.5px;font-weight:600;color:var(--text); }
+  .toc-pg { margin-left:auto;font-size:11px;font-weight:700;color:var(--muted);background:var(--light);padding:2px 10px; }
+
+  /* INFO CARD */
+  .info-card { background:var(--light);border-left:4px solid var(--sky);padding:18px 22px;margin-bottom:18px; }
+
+  /* PRODUCT HERO */
+  .product-hero { background:linear-gradient(135deg,var(--primary) 0%,var(--sky) 100%);padding:28px 30px;color:white;margin:18px 0 22px;position:relative;overflow:hidden; }
+  .product-hero::before { content:'T';position:absolute;right:20px;top:-14px;font-family:'Barlow Condensed',sans-serif;font-size:130px;font-weight:900;color:rgba(255,255,255,.06);line-height:1; }
+  .product-hero h3 { font-size:19px;font-weight:800;margin-bottom:10px;letter-spacing:-0.01em; }
+  .product-hero p { font-size:11.5px;line-height:1.8;color:rgba(255,255,255,.9);font-weight:400; }
+  .etags { display:flex;gap:10px;margin-top:16px; }
+  .etag { display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 14px;color:white; }
+
+  /* TALLY IMAGE ROW */
+  .tally-img-row { display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0; }
+  .tally-img-box { position:relative;overflow:hidden;border:2px solid var(--border);background:var(--light); }
+  .tally-img-box img { width:100%;height:120px;object-fit:cover;display:block; }
+  .tally-img-box span { position:absolute;bottom:0;left:0;right:0;background:rgba(0,60,120,0.72);color:white;font-size:8.5px;font-weight:700;padding:5px 8px;letter-spacing:0.07em;text-transform:uppercase; }
+  .tally-img-wide { position:relative;overflow:hidden;border:2px solid var(--border);background:var(--light);margin:10px 0; }
+  .tally-img-wide img { width:100%;height:110px;object-fit:cover;display:block; }
+  .tally-img-wide span { position:absolute;bottom:0;left:0;right:0;background:rgba(0,60,120,0.72);color:white;font-size:9px;font-weight:700;padding:5px 12px;letter-spacing:0.07em;text-transform:uppercase; }
+
+  /* EDITION CARDS */
+  .edition-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px; }
+  .ec { border:2px solid var(--border);padding:18px 20px; }
+  .ec.featured { border-color:var(--red); }
+  .ec .ec-eye { font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px; }
+  .ec .ec-name { font-size:17px;font-weight:800;color:var(--primary);margin-bottom:4px; }
+  .ec.featured .ec-name { color:var(--red); }
+  .ec .ec-sub { font-size:11px;color:var(--muted);margin-bottom:10px; }
+  .ec .ec-body { font-size:11px;line-height:1.65;color:#555;font-weight:400; }
+  .rec-badge { position:absolute;top:-10px;right:12px;background:var(--red);color:white;font-size:9px;font-weight:700;padding:3px 10px;letter-spacing:.06em; }
+
+  /* BENEFITS */
+  .ben-grid { display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px; }
+  .bc { border:1.5px solid var(--border);padding:10px 14px;background:var(--white);position:relative; }
+  .bc::before { content:'';position:absolute;top:0;left:0;width:4px;height:100%;background:var(--sky); }
+  .bc.r::before { background:var(--red); }
+  .bc-hd { display:flex;align-items:center;gap:8px;margin-bottom:7px; }
+  .bc-hd svg { width:16px;height:16px;stroke:var(--sky);flex-shrink:0; }
+  .bc.r .bc-hd svg { stroke:var(--red); }
+  .bc h4 { font-size:12px;font-weight:700;color:var(--primary); }
+  .bc.r h4 { color:var(--red); }
+  .bc p { font-size:10.5px;line-height:1.65;color:#555;font-weight:400; }
+
+  /* WHY PIONEER */
+  .why-grid { display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px; }
+  .wc { background:var(--light);padding:10px 14px;display:flex;gap:10px;align-items:flex-start; }
+  .wc svg { width:18px;height:18px;stroke:var(--sky);flex-shrink:0;margin-top:1px; }
+  .wc strong { font-size:12px;color:var(--primary);display:block;margin-bottom:3px; }
+  .wc p { font-size:10.5px;color:#555;font-weight:400;line-height:1.6; }
+
+  /* PRICING TABLE */
+  .ptable { width:100%;border-collapse:collapse;margin-top:20px;overflow:hidden;box-shadow:0 2px 18px rgba(0,120,200,.12); }
+  .ptable thead tr { background:linear-gradient(90deg,var(--primary),var(--sky));color:white; }
+  .ptable thead th { padding:13px 16px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase; }
+  .ptable thead th:first-child { text-align:left; }
+  .ptable thead th:not(:first-child) { text-align:center; }
+  .ptable tbody tr { border-bottom:1px solid var(--border); }
+  .ptable tbody tr:nth-child(even) { background:var(--light); }
+  .ptable tbody td { padding:16px;font-size:12px;vertical-align:middle; }
+  .ptable tbody td:not(:first-child) { text-align:center;font-weight:600; }
+  .pt-name { font-weight:700;font-size:13px;color:var(--primary); }
+  .pt-sub { font-size:10px;color:var(--muted);margin-top:2px;font-weight:400; }
+  .price-big { font-size:16px;font-weight:800;color:var(--red); }
+  .price-note { font-size:9.5px;color:var(--muted);font-weight:400;display:block;margin-top:2px; }
+  .rec-pill { display:inline-block;background:var(--red);color:white;font-size:9px;font-weight:700;padding:3px 8px;margin-top:4px; }
+  .epill { display:inline-block;color:white;font-size:9.5px;font-weight:700;padding:3px 10px; }
+  .pnote-box { background:var(--light);border:1.5px solid var(--border);padding:16px 20px;margin-top:18px;font-size:11px;color:#555;line-height:1.8;font-weight:400; }
+  .pnote-box strong { color:var(--primary);font-weight:700; }
+  .psumgrid { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px; }
+  .pscard { padding:20px 22px;color:white; }
+  .pscard .ps-ed { font-size:10px;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin-bottom:8px; }
+  .pscard .ps-price { font-family:'Barlow Condensed',sans-serif;font-size:30px;font-weight:900;letter-spacing:-0.02em; }
+  .pscard .ps-sub { font-size:11px;opacity:.75;margin-top:4px; }
+
+  /* FEATURE TABLE */
+  .ftable { width:100%;border-collapse:collapse;margin-top:10px; }
+  .ftable thead tr { background:linear-gradient(90deg,var(--primary),var(--sky));color:white; }
+  .ftable thead th { padding:10px 14px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase; }
+  .ftable thead th:first-child { text-align:left; }
+  .ftable thead th:not(:first-child) { text-align:center; }
+  .ftable tbody tr:nth-child(even) { background:var(--light); }
+  .ftable tbody td { padding:7px 14px;border-bottom:1px solid var(--border);font-size:11px;font-weight:400; }
+  .ftable tbody td:not(:first-child) { text-align:center; }
+  .ck { color:#0077c8;font-weight:700;font-size:15px; }
+  .cx { color:#dc2626;font-size:15px; }
+
+  /* TERMS */
+  .tlist { list-style:none;margin-top:16px; }
+  .tlist li { display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);font-size:11.5px;line-height:1.75;color:#3a4a60;font-weight:400; }
+  .tnum { width:24px;height:24px;background:var(--primary);color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0;margin-top:2px; }
+  .cbox { background:var(--light);border:1.5px solid var(--border);padding:18px 22px;margin-top:18px;font-size:11.5px;line-height:1.8;color:#3a4a60;font-weight:400; }
+  .cbox.ra { border-left:4px solid var(--red); }
+  .contact-card { background:linear-gradient(135deg,var(--primary),#004a8f);color:white;padding:22px 26px;margin-top:20px; }
+  .contact-card h4 { font-size:11px;font-weight:700;margin-bottom:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.85; }
+  .cc-row { display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:6px; }
+  .cc-row svg { width:14px;height:14px;stroke:rgba(255,255,255,.8);flex-shrink:0; }
+  .contact-card strong { font-size:16px;font-weight:800;display:block;margin-bottom:10px; }
+  .auth-sig { margin-top:28px;display:flex;justify-content:flex-end; }
+  .asi { text-align:center;min-width:200px; }
+  .asi-img { width:200px;min-height:4px;display:flex;align-items:flex-end;justify-content:center;margin:0 auto 8px; }
+  .asi-img img { max-height:80px;max-width:200px;object-fit:contain; }
+  .asi-line { border-top:1.5px solid var(--border);padding-top:8px; }
+  .asi-line strong { font-size:12px;font-weight:700;color:var(--text);display:block; }
+  .asi-line span { font-size:10.5px;color:var(--muted); }
+
+  /* CONTACT TWO COL */
+  .ctc-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px; }
+  .ctc-card { background:var(--light);padding:14px 16px;font-size:11.5px;line-height:1.8; }
+  .ctc-card strong { color:var(--primary);font-size:12px;display:block;margin-bottom:4px; }
+  .ctc-row { display:flex;align-items:center;gap:6px; }
+  .ctc-row svg { width:12px;height:12px;stroke:var(--sky);flex-shrink:0; }
+  .ctc-row span { font-size:11px;color:var(--muted); }
+
+  @media print {
+    body { background:white !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { margin:0 !important;box-shadow:none !important;page-break-after:always !important;width:100% !important; }
+    .cover { background:linear-gradient(160deg, #eaf6ff 0%, #ffffff 55%, #e0f0fa 100%) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; height:100vh !important; }
+    .pg-header { background:linear-gradient(90deg,#0077c8,#00aaff) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .pg-footer { background:linear-gradient(90deg,#eaf6ff,#d0edfb) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; position:fixed !important;bottom:0 !important; }
+    .inner-page { min-height:100vh; }
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER -->
+<div class="page cover">
+  <div class="cover-stripe-left"></div>
+  <div class="cover-stripe-right"></div>
+  <div class="cover-corner-tr"></div>
+  <div class="cover-corner-bl"></div>
+  <div class="cover-accent-dot"></div>
+  <div class="u-shape"></div>
+  <div class="u-shape-sm"></div>
+
+  <div class="cover-logo-bar">
+    <img class="main-logo" src="/Header.png" alt="Pioneer Software Solutions Logo" onerror="this.style.display='none';document.querySelector('.cover-logo-fallback').style.display='block'">
+    <div class="cover-logo-fallback">PIONEER<span>SOFTWARE</span></div>
+    <div class="cover-company-name">
+      Pioneer Software Solutions Pvt. Ltd.
+      <small>Authorized TallyPrime Reseller · Nepal</small>
+    </div>
+  </div>
+  <div class="cover-body">
+    <span class="cover-eyebrow">Financial Quotation &nbsp;&mdash;&nbsp; 2025</span>
+    <div class="cover-h1">FINANCIAL<br><span>QUOTATION</span></div>
+    <div class="cover-divider"></div>
+    <p class="cover-for-label">For</p>
+    <div class="cover-product-pill">
+      <img class="tally-logo-img" src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" alt="TallyPrime Logo" onerror="this.style.display='none'">
+      <div class="tally-wordmark">Tally<span>Prime</span></div>
+      <div class="cpp-sep"></div>
+      <div class="cpp-text">
+        <strong>Business Accounting Software</strong>
+        <small>Silver (Single-User) &amp; Gold (Multi-User)</small>
+      </div>
+    </div>
+  </div>
+  <!-- Cover footer with margin-bottom so it sits comfortably above the bottom edge -->
+  <div class="cover-footer">
+    <div class="cf-block">
+      <strong>Prepared By</strong>
+      <p class="cf-name">Pioneer Software Solutions Pvt. Ltd.</p>
+      <p>info@pioneersoftware.com.np</p>
+      <p>014533434</p>
+      <p>www.pioneersoftware.com.np</p>
+    </div>
+    <div class="cf-block right">
+      <strong>Prepared For</strong>
+      <p class="cf-name">Your Organization</p>
+      <p>Authorized TallyPrime Reseller</p>
+      <p>Nepal's Trusted Business Software Partner</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 2: COVER LETTER -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="letter-to">
+      <p>To</p>
+      <p><strong>The Management</strong></p>
+      <p class="subj">Re: Enclosed TallyPrime Software Proposal</p>
+    </div>
+    <p style="font-size:13px;font-weight:500;margin-bottom:18px;">Dear Sir/Madam,</p>
+    <p class="bp">I trust this message finds you in good health. Enclosed herewith is our proposal for TallyPrime, a complete and integrated business management solution designed to streamline the financial and operational requirements of your esteemed organization.</p>
+    <p class="bp">At Pioneer Software Solutions Pvt. Ltd., we understand the critical role that accurate and efficient accounting software plays in your day-to-day business operations. TallyPrime, developed by Tally Solutions, is one of Nepal's most trusted business management platforms, empowering thousands of enterprises with seamless accounting, inventory control, compliance, and reporting capabilities.</p>
+    <p class="bp">As an authorized reseller of TallyPrime in Nepal, we are proud to offer you not only the software license at competitive pricing but also local-language support, on-site implementation, and VAT billing in Nepali Rupees, ensuring a smooth transition and ongoing peace of mind.</p>
+    <p class="bp">We take immense pride in crafting customized, cost-effective solutions that consistently exceed our clients' expectations. We invite you to review this proposal and look forward to building a long-term partnership to support your business growth.</p>
+    <p class="bp">Please feel free to visit us at <strong>www.pioneersoftware.com.np</strong> to explore our complete range of IT services and software offerings.</p>
+    <p class="bp">We sincerely appreciate your time in reviewing this proposal.</p>
+    <div class="sig-wrap">
+      <div class="sig-img-box">
+        <img src="/StampSign.png" alt="Authorized Signature and Stamp" onerror="this.style.opacity='0.15'">
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:7px;font-style:italic;">Warm regards,</p>
+      <p class="sig-name">Pioneer Software Solutions Pvt. Ltd.</p>
+      <p class="sig-role">Authorized TallyPrime Reseller</p>
+      <div class="sig-info">Tel: 014533434<br>info@pioneersoftware.com.np &nbsp;|&nbsp; www.pioneersoftware.com.np</div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: TOC -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Table of Contents</div>
+    <div class="toc-wrap">
+      <div class="toc-item"><div class="toc-num">1</div><div class="toc-label">Document Overview</div><div class="toc-pg">04</div></div>
+      <div class="toc-item red"><div class="toc-num">2</div><div class="toc-label">About Pioneer Software Solutions</div><div class="toc-pg">05</div></div>
+      <div class="toc-item"><div class="toc-num">3</div><div class="toc-label">Introduction to TallyPrime</div><div class="toc-pg">06</div></div>
+      <div class="toc-item red"><div class="toc-num">4</div><div class="toc-label">Benefits of TallyPrime</div><div class="toc-pg">07</div></div>
+      <div class="toc-item"><div class="toc-num">5</div><div class="toc-label">Benefits of Purchasing from Pioneer Software</div><div class="toc-pg">07</div></div>
+      <div class="toc-item red"><div class="toc-num">6</div><div class="toc-label">Financial Quotation (Pricing)</div><div class="toc-pg">08</div></div>
+      <div class="toc-item"><div class="toc-num">7</div><div class="toc-label">Feature Comparison Table</div><div class="toc-pg">09</div></div>
+      <div class="toc-item red"><div class="toc-num">8</div><div class="toc-label">Terms &amp; Conditions</div><div class="toc-pg">10</div></div>
+      <div class="toc-item"><div class="toc-num">9</div><div class="toc-label">Confidentiality &amp; Note</div><div class="toc-pg">10</div></div>
+    </div>
+    <div style="margin-top:30px;">
+      <div class="sub-title">TallyPrime at a Glance</div>
+      <div class="tally-img-row">
+        <div class="tally-img-box">
+          <img src="https://help.tallysolutions.com/wp-content/uploads/2020/10/gateway-of-tally.gif" alt="Gateway of Tally">
+          <span>Gateway of Tally</span>
+        </div>
+        <div class="tally-img-box">
+          <img src="https://help.tallysolutions.com/wp-content/uploads/2023/10/1-dashboard-tallyprime.gif" alt="TallyPrime Dashboard">
+          <span>TallyPrime Dashboard</span>
+        </div>
+        <div class="tally-img-box">
+          <img src="https://servicemoney.in/wp-content/uploads/2026/02/image-22.png" alt="TallyPrime Operations">
+          <span>Business Operations</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 4: OVERVIEW + ABOUT -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Document Overview</div>
+    <div class="sub-title">Purpose</div>
+    <p class="bp">This document presents the pricing structure and product details for TallyPrime business management software, proposed by Pioneer Software Solutions Pvt. Ltd. for your organization's accounting and operational needs.</p>
+    <div class="sub-title">Audience</div>
+    <p class="bp">This document is intended solely for the management and authorized members of the prospective client organization.</p>
+    <div class="sub-title">Confidentiality</div>
+    <p class="bp">This document is strictly confidential and should only be shared within your organization as required for the purposes of this project evaluation.</p>
+
+    <div class="sec-title" style="margin-top:30px;">About Pioneer Software Solutions Pvt. Ltd.</div>
+    <div class="info-card">
+      <p class="bp" style="margin-bottom:0;">Pioneer Software Solutions Pvt. Ltd. is a leading IT solutions provider based in Nepal, specializing in business management software, ERP systems, and digital transformation services. As an authorized reseller and implementation partner for TallyPrime in Nepal, we provide world-class software solutions backed by skilled local support teams who understand the unique needs of Nepali businesses.</p>
+    </div>
+    <p class="bp">Our comprehensive services encompass software licensing, on-site implementation, data migration, staff training, and year-round technical support. We believe that every business deserves technology that empowers growth, and we are committed to delivering exactly that, on time and within budget.</p>
+    <p class="bp">With years of experience serving businesses across Nepal, our team of certified professionals ensures smooth deployment of TallyPrime across industries including manufacturing, trading, retail, services, NGOs, and more.</p>
+
+    <div class="sub-title">Our Contact Information</div>
+    <div class="ctc-grid">
+      <div class="ctc-card">
+        <strong>Pioneer Software Solutions Pvt. Ltd.</strong>
+        <div class="ctc-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+        <div class="ctc-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      </div>
+      <div class="ctc-card">
+        <strong>Online Presence</strong>
+        <div class="ctc-row"><svg data-lucide="globe"></svg><span>www.pioneersoftware.com.np</span></div>
+        <div class="ctc-row"><svg data-lucide="map-pin"></svg><span>Kathmandu, Nepal</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 5: INTRO -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Introduction to TallyPrime</div>
+    <div class="product-hero">
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:14px;">
+        <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" alt="TallyPrime" style="height:40px;object-fit:contain;filter:brightness(0) invert(1);" onerror="this.style.display='none'">
+        <h3 style="margin-bottom:0;">TallyPrime &mdash; Your Complete Business Management Solution</h3>
+      </div>
+      <p>TallyPrime is more than just accounting software. It is a smart, integrated business management platform that brings together accounting, inventory, compliance, banking, payroll, and reporting into one seamless solution. Designed for businesses of all sizes, it empowers you to make faster, smarter, and more confident business decisions every day.</p>
+      <div class="etags">
+        <span class="etag" style="background:rgba(255,255,255,.18);">Silver Edition (Single User)</span>
+        <span class="etag" style="background:var(--red);">Gold Edition (Multi User)</span>
+      </div>
+    </div>
+    <div class="tally-img-row">
+      <div class="tally-img-box">
+        <img src="https://help.tallysolutions.com/wp-content/uploads/2020/10/gateway-of-tally.gif" alt="Gateway">
+        <span>Gateway of Tally</span>
+      </div>
+      <div class="tally-img-box">
+        <img src="https://help.tallysolutions.com/wp-content/uploads/2023/10/1-dashboard-tallyprime.gif" alt="Dashboard">
+        <span>Smart Dashboard</span>
+      </div>
+      <div class="tally-img-box">
+        <img src="https://servicemoney.in/wp-content/uploads/2026/02/image-22.png" alt="Operations">
+        <span>Business Operations</span>
+      </div>
+    </div>
+    <p class="bp">With TallyPrime, you get a 360-degree view of your business through over 400 insightful reports, from financial statements and MIS to inventory analysis and statutory compliance. Its intuitive interface requires no deep technical or accounting background, making it accessible to everyone in your team.</p>
+    <div class="sub-title">Proposed Editions</div>
+    <div class="edition-grid">
+      <div class="ec">
+        <div class="ec-eye">Edition 1</div>
+        <div class="ec-name">TallyPrime Silver</div>
+        <div class="ec-sub">Single-User License</div>
+        <p class="ec-body">Ideal for small businesses and sole proprietors. One user can access the software at a time. All core features of TallyPrime included.</p>
+      </div>
+      <div class="ec featured" style="position:relative;">
+        <span class="rec-badge">RECOMMENDED</span>
+        <div class="ec-eye">Edition 2</div>
+        <div class="ec-name">TallyPrime Gold</div>
+        <div class="ec-sub">Multi-User License (Unlimited Users)</div>
+        <p class="ec-body">Perfect for growing businesses. Unlimited concurrent users on LAN. Enables team-wide collaboration with full feature access.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 6: BENEFITS -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Benefits of Taking TallyPrime</div>
+    <div class="ben-grid">
+      <div class="bc"><div class="bc-hd"><svg data-lucide="layout-grid"></svg><h4>Integrated Business Management</h4></div><p>Manage accounting, inventory, e-invoicing, banking, payroll, and compliance all from a single unified platform, eliminating data silos.</p></div>
+      <div class="bc r"><div class="bc-hd"><svg data-lucide="bar-chart-2"></svg><h4>Real-Time Reporting and Analytics</h4></div><p>Access 400+ business reports instantly. From profit and loss to balance sheets to stock summaries, actionable insights are always at your fingertips.</p></div>
+      <div class="bc"><div class="bc-hd"><svg data-lucide="shield"></svg><h4>Data Security and Audit Trail</h4></div><p>TallyVault encrypts all your data. The edit log maintains a detailed audit trail of every change made to your books, ensuring full accountability.</p></div>
+      <div class="bc r"><div class="bc-hd"><svg data-lucide="package"></svg><h4>Powerful Inventory Control</h4></div><p>Manage unlimited stock items, track manufacturing, plan reorders, monitor expiry dates, and maintain optimal inventory levels with ease.</p></div>
+      <div class="bc"><div class="bc-hd"><svg data-lucide="file-text"></svg><h4>VAT and Tax Compliance</h4></div><p>Fully equipped for Nepal VAT compliance including VAT returns and IRD reports, keeping your business fully compliant with local regulations.</p></div>
+      <div class="bc r"><div class="bc-hd"><svg data-lucide="monitor"></svg><h4>Remote Access and Multi-Device</h4></div><p>Access your business reports from any device, anywhere via a secure browser. Stay in control of your finances even when away from the office.</p></div>
+      <div class="bc"><div class="bc-hd"><svg data-lucide="trending-up"></svg><h4>Cash Flow Management</h4></div><p>Track receivables and payables, manage ageing analysis, and maintain healthy cash flow with built-in credit management tools.</p></div>
+      <div class="bc r"><div class="bc-hd"><svg data-lucide="refresh-cw"></svg><h4>Multi-Currency Support</h4></div><p>Handle foreign transactions with ease. TallyPrime supports multi-currency accounting with exchange rate adjustments and gain or loss tracking.</p></div>
+    </div>
+    <div class="tally-img-wide">
+      <img src="https://help.tallysolutions.com/wp-content/uploads/2023/10/1-dashboard-tallyprime.gif" alt="TallyPrime Dashboard">
+      <span>TallyPrime Live Dashboard &mdash; Real-Time Business Insights</span>
+    </div>
+    <div class="sec-title" style="margin-top:20px;">Benefits of Taking TallyPrime from Pioneer Software</div>
+    <div class="why-grid">
+      <div class="wc"><svg data-lucide="tag"></svg><div><strong>Competitive Pricing</strong><p>Get TallyPrime at the best possible rates in Nepal with a fully official license.</p></div></div>
+      <div class="wc"><svg data-lucide="receipt"></svg><div><strong>Local VAT Billing</strong><p>Receive an official VAT invoice in Nepali Rupees for your company's accounting records.</p></div></div>
+      <div class="wc"><svg data-lucide="settings"></svg><div><strong>Implementation Support</strong><p>Expert on-site or remote setup, data migration, and staff training by our certified team.</p></div></div>
+      <div class="wc"><svg data-lucide="headphones"></svg><div><strong>Local and Official Support</strong><p>Dedicated local support team plus full access to official Tally support channels.</p></div></div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 7: PRICING -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Financial Quotation &mdash; One-Time License</div>
+    <p class="bp">The following pricing applies to official TallyPrime perpetual licenses. All prices are in Nepali Rupees (NPR). VAT at 13% is applicable additionally on all quoted prices.</p>
+    <table class="ptable">
+      <thead>
+        <tr>
+          <th>S.No.</th>
+          <th>Product</th>
+          <th>Edition</th>
+          <th>Unit</th>
+          <th>Price (NPR)</th>
+          <th>VAT 13%</th>
+          <th>Total (incl. VAT)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="text-align:center;font-weight:700;color:var(--primary);">1</td>
+          <td><div class="pt-name">TallyPrime Silver</div><div class="pt-sub">Single-User License, Perpetual</div></td>
+          <td><span class="epill" style="background:var(--primary);">SILVER</span></td>
+          <td>1 PC</td>
+          <td><div class="price-big">NPR 41,000</div><span class="price-note">excl. VAT</span></td>
+          <td style="font-size:11px;color:var(--muted);">NPR 5,330</td>
+          <td><div style="font-size:15px;font-weight:800;color:var(--primary);">NPR 46,330</div><span class="price-note">incl. 13% VAT</span></td>
+        </tr>
+        <tr>
+          <td style="text-align:center;font-weight:700;color:var(--primary);">2</td>
+          <td><div class="pt-name">TallyPrime Gold</div><div class="pt-sub">Multi-User License, Perpetual, Unlimited Users</div><span class="rec-pill">RECOMMENDED</span></td>
+          <td><span class="epill" style="background:var(--red);">GOLD</span></td>
+          <td>1 Server</td>
+          <td><div class="price-big">NPR 1,26,000</div><span class="price-note">excl. VAT</span></td>
+          <td style="font-size:11px;color:var(--muted);">NPR 16,380</td>
+          <td><div style="font-size:15px;font-weight:800;color:var(--red);">NPR 1,42,380</div><span class="price-note">incl. 13% VAT</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="pnote-box">
+      <strong>Important Notes on Pricing</strong><br>
+      All prices quoted are one-time perpetual license fees with no recurring annual subscription required for the base license.<br>
+      13% VAT will be added to the above quoted prices as per Government of Nepal tax regulations.<br>
+      From the second year onwards, optional Tally Software Services (TSS) renewal may be required to access premium support, remote access, and product updates.<br>
+      Prices are valid at time of quotation and subject to change without prior notice. Final invoice price is confirmed at time of purchase order.
+    </div>
+    <div class="psumgrid">
+      <div class="pscard" style="background:linear-gradient(135deg,var(--primary),#005fa3);">
+        <div class="ps-ed">Silver Edition</div>
+        <div class="ps-price">NPR 41,000</div>
+        <div class="ps-sub">+ 13% VAT &nbsp;|&nbsp; Single User</div>
+      </div>
+      <div class="pscard" style="background:linear-gradient(135deg,var(--red),#b71c1c);">
+        <div class="ps-ed">Gold Edition</div>
+        <div class="ps-price">NPR 1,26,000</div>
+        <div class="ps-sub">+ 13% VAT &nbsp;|&nbsp; Unlimited Users</div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 8: FEATURE TABLE -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Feature Comparison per License</div>
+    <div class="tally-img-wide" style="margin-bottom:18px;">
+      <img src="https://help.tallysolutions.com/wp-content/uploads/2020/10/gateway-of-tally.gif" alt="Gateway of Tally" style="height:140px;">
+      <span>TallyPrime — Gateway of Tally Interface</span>
+    </div>
+    <table class="ftable">
+      <thead>
+        <tr>
+          <th style="text-align:left;width:56%;">Feature</th>
+          <th style="background:rgba(255,255,255,.12);">Silver<br><span style="font-weight:400;opacity:.75;font-size:9px;">Single User</span></th>
+          <th style="background:var(--red);">Gold<br><span style="font-weight:400;opacity:.75;font-size:9px;">Multi User</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Accounting &mdash; Full Double Entry System</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Inventory Management (Unlimited Items)</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>VAT and Tax Compliance (Nepal IRD Ready)</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>400+ Business and Financial Reports</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Banking and Bank Reconciliation</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Payroll Management</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Purchase and Sales Order Management</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Multi-Currency Support</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Data Security (TallyVault Encryption)</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Audit Trail and Edit Log</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Cash Flow and Credit Management</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Manufacturing and BOM Management</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Remote Access via Web Browser</td><td><span class="ck">✓</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Number of Simultaneous Users</td><td style="font-weight:700;color:var(--primary);">1 User</td><td style="font-weight:700;color:var(--red);">Unlimited</td></tr>
+        <tr><td>Multi-User Concurrent Access (LAN/WAN)</td><td><span class="cx">✗</span></td><td><span class="ck">✓</span></td></tr>
+        <tr><td>Centralized Server-Based Data Management</td><td><span class="cx">✗</span></td><td><span class="ck">✓</span></td></tr>        
+      </tbody>
+    </table>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 9: TERMS -->
+<div class="page inner-page">
+  <div class="pg-header">
+    <div class="ph-left">
+      <img class="hdr-logo" src="/Header.png" alt="Logo" onerror="this.style.visibility='hidden'">
+      <div class="ph-sep"></div>
+      <div class="ph-company-name">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="ph-right">info@pioneersoftware.com.np &nbsp;|&nbsp; 014533434</div>
+    <div class="u-shape"></div>
+    <div class="u-shape-sm"></div>
+  </div>
+  <div class="pg-content">
+    <div class="sec-title">Terms &amp; Conditions</div>
+    <ul class="tlist">
+      <li><span class="tnum">1</span>13% VAT will be applicable on all quoted prices as per Government of Nepal regulations.</li>
+      <li><span class="tnum">2</span>Payment is required in full (prepayment) prior to delivery of the software license.</li>
+      <li><span class="tnum">3</span>Payment Mode: Bank Transfer, Cheque, or Cash. Purchase Order (P/O) to be released under Pioneer Software Solutions Pvt. Ltd.</li>
+      <li><span class="tnum">4</span>Delivery and activation of the software license will be completed within 3 working days of receipt of PO and full payment.</li>
+      <li><span class="tnum">5</span>This quotation is valid for 30 days from the date of issue. Prices are subject to change after the expiry of this period.</li>
+      <li><span class="tnum">6</span>Annual Tally Software Services (TSS) renewal is optional but recommended to continue receiving remote access features, official updates, and premium support benefits.</li>
+      <li><span class="tnum">7</span>Any additional configuration, customization, or training services beyond the defined scope will be subject to separate charges.</li>
+      <li><span class="tnum">8</span>The client agrees to use the purchased license strictly in accordance with Tally Solutions' official End User License Agreement (EULA).</li>
+    </ul>
+
+    <div class="sec-title" style="margin-top:20px;">Confidentiality</div>
+    <div class="cbox">Pioneer Software Solutions Pvt. Ltd. acknowledges that all material and information provided by the CLIENT, presently or in the future, and acquired by Pioneer Software Solutions, is the confidential and proprietary information of the CLIENT. Pioneer Software Solutions is committed to keeping this information secure and agrees not to share it with any third party without the explicit consent of the CLIENT. We respect and prioritize the confidentiality of the CLIENT's proprietary information and consider it our duty to maintain its privacy and security at all times.</div>
+
+    <div class="sec-title" style="margin-top:16px;">Note</div>
+    <div class="cbox ra">The CLIENT kindly agrees to cover additional fees associated with utilizing the expertise of our Software Professionals for any supplementary configurations or customizations beyond the standard support scope. Your understanding and cooperation are greatly appreciated in ensuring seamless implementation of TallyPrime for your organization.</div>
+
+    <div class="contact-card">
+      <h4>For Further Details and Partnership</h4>
+      <strong>Pioneer Software Solutions Pvt. Ltd.</strong>
+      <div class="cc-row"><svg data-lucide="phone"></svg>014533434</div>
+      <div class="cc-row"><svg data-lucide="mail"></svg>info@pioneersoftware.com.np</div>
+      <div class="cc-row"><svg data-lucide="globe"></svg>www.pioneersoftware.com.np</div>
+    </div>
+
+    <div class="auth-sig">
+      <div class="asi">
+        <div class="asi-img">
+          <img src="/StampSign.png" alt="Authorized Signature" onerror="this.style.opacity='0.15'">
+        </div>
+        <div class="asi-line">
+          <strong>Authorized Signatory</strong>
+          <span>Pioneer Software Solutions Pvt. Ltd.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pg-footer">
+    <div class="pf-left">
+      <div class="pf-logo-box">
+        <img class="footer-logo" src="/Header.png" alt="Pioneer Logo"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="pf-logo-svg-fallback">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="4" fill="#0077c8"/>
+            <text x="16" y="23" font-family="Barlow Condensed, sans-serif" font-size="22" font-weight="900" fill="white" text-anchor="middle">P</text>
+          </svg>
+        </div>
+      </div>
+      <div class="pf-divider"></div>
+      <div class="pf-left-text">
+        Pioneer Software Solutions Pvt. Ltd.
+        <small>Authorized TallyPrime Reseller</small>
+      </div>
+    </div>
+    <div class="pf-center">
+      <img src="https://softinfosol.com/wp-content/uploads/2025/04/output-onlinepngtools.png" onerror="this.style.display='none'">
+      <span class="pf-brand">TallyPrime Partner</span>
+    </div>
+    <div class="pf-right">
+      <div class="pf-row"><svg data-lucide="mail"></svg><span>info@pioneersoftware.com.np</span></div>
+      <div class="pf-row"><svg data-lucide="phone"></svg><span>014533434</span></div>
+    </div>
+  </div>
+</div>
+
+<script>lucide.createIcons();</script>
+
+<style>
+  /* Edit mode indicator bar */
+  #edit-toolbar {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 99999;
+    background: linear-gradient(90deg, #1a2535 0%, #0077c8 100%);
+    color: white;
+    padding: 10px 20px;
+    align-items: center;
+    gap: 14px;
+    font-family: 'Barlow', sans-serif;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.35);
+  }
+  #edit-toolbar.visible { display: flex; }
+  #edit-toolbar .tb-badge {
+    background: #d32f2f;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+  #edit-toolbar .tb-hint {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    flex: 1;
+  }
+  #edit-toolbar .tb-hint strong { color: white; }
+  #btn-save-edits {
+    background: #00aaff;
+    color: white;
+    border: none;
+    padding: 8px 22px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  #btn-save-edits:hover { background: #0077c8; }
+  #btn-print-edits {
+    background: transparent;
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    padding: 8px 18px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  #btn-print-edits:hover { border-color: white; background: rgba(255,255,255,0.08); }
+  #btn-exit-edit {
+    background: transparent;
+    color: rgba(255,255,255,0.6);
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.2s;
+  }
+  #btn-exit-edit:hover { color: white; }
+
+  /* Editable element styling */
+  body.edit-mode [contenteditable="true"] {
+    outline: 1.5px dashed rgba(0, 170, 255, 0.55);
+    border-radius: 1px;
+    cursor: text;
+    min-width: 4px;
+    min-height: 1em;
+    transition: outline 0.15s, background 0.15s;
+  }
+  body.edit-mode [contenteditable="true"]:hover {
+    outline: 1.5px dashed #00aaff;
+    background: rgba(0, 170, 255, 0.06);
+  }
+  body.edit-mode [contenteditable="true"]:focus {
+    outline: 2px solid #00aaff;
+    background: rgba(0, 170, 255, 0.09);
+  }
+
+  /* Push pages down when toolbar is visible */
+  body.edit-mode { padding-top: 50px; }
+
+  /* Save flash */
+  #save-toast {
+    display: none;
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1a2535;
+    color: white;
+    font-family: 'Barlow', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 10px 24px;
+    border-left: 4px solid #00aaff;
+    z-index: 999999;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    white-space: nowrap;
+  }
+</style>
+
+<!-- Edit Toolbar (hidden by default) -->
+<div id="edit-toolbar">
+  <span class="tb-badge">✏ Edit Mode</span>
+  <span class="tb-hint">Click any text to edit &nbsp;·&nbsp; Press <strong>Alt + Q</strong> to exit edit mode</span>
+  <button id="btn-save-edits">💾 Save Edits</button>
+  <button id="btn-print-edits">🖨 Print</button>
+  <button id="btn-exit-edit" title="Exit Edit Mode">✕</button>
+</div>
+
+<!-- Toast notification -->
+<div id="save-toast">✓ Edits saved to this session</div>
+
+<script>
+(function () {
+  var editMode = false;
+  var toolbar = document.getElementById('edit-toolbar');
+  var toast = document.getElementById('save-toast');
+  var toastTimer = null;
+
+  // Selectors for all editable text nodes — excludes decorative/structural elements
+  var EDITABLE_SELECTOR = [
+    'p', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
+    '.bp', '.sec-title', '.sub-title',
+    '.letter-to p', '.sig-name', '.sig-role', '.sig-info',
+    '.cf-name', '.cf-block p',
+    '.toc-label', '.toc-pg',
+    '.ec-name', '.ec-sub', '.ec-body', '.ec-eye',
+    '.bc h4', '.bc p',
+    '.wc strong', '.wc p',
+    '.pt-name', '.pt-sub',
+    '.price-big', '.price-note',
+    '.pnote-box', '.cbox',
+    '.ps-price', '.ps-sub', '.ps-ed',
+    '.tlist li',
+    '.contact-card strong', '.cc-row',
+    '.asi-line strong', '.asi-line span',
+    '.ctc-card strong', '.ctc-row span',
+    '.ph-company-name', '.ph-right',
+    '.cover-company-name', '.cover-for-label',
+    '.cover-eyebrow', '.cover-h1',
+    '.tally-wordmark', '.cpp-text strong', '.cpp-text small',
+    '.pf-left-text', '.pf-brand',
+    '.pf-right .pf-row span',
+    'td', 'th',
+    '.epill', '.rec-pill', '.rec-badge',
+    '.etag', '.product-hero p', '.product-hero h3',
+    '.info-card p',
+    '.tally-img-box span', '.tally-img-wide span'
+  ].join(', ');
+
+  function enableEditMode() {
+    editMode = true;
+    document.body.classList.add('edit-mode');
+    toolbar.classList.add('visible');
+
+    // Make all matching elements editable
+    document.querySelectorAll(EDITABLE_SELECTOR).forEach(function (el) {
+      // Skip elements that contain only child elements (no direct text worth editing)
+      // but allow if they have meaningful text content
+      if (!el.hasAttribute('contenteditable')) {
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+      }
+    });
+  }
+
+  function disableEditMode() {
+    editMode = false;
+    document.body.classList.remove('edit-mode');
+    toolbar.classList.remove('visible');
+
+    document.querySelectorAll('[contenteditable]').forEach(function (el) {
+      el.removeAttribute('contenteditable');
+      el.removeAttribute('spellcheck');
+    });
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.style.display = 'none';
+    }, 2800);
+  }
+
+  // Alt + Q toggle
+  document.addEventListener('keydown', function (e) {
+    if (e.altKey && (e.key === 'q' || e.key === 'Q')) {
+      e.preventDefault();
+      if (editMode) {
+        disableEditMode();
+        showToast('✓ Edit mode off');
+      } else {
+        enableEditMode();
+      }
+    }
+  });
+
+  // Save button — saves current HTML to localStorage and confirms
+  document.getElementById('btn-save-edits').addEventListener('click', function () {
+    try {
+      // Temporarily disable contenteditable for clean HTML snapshot
+      var editables = document.querySelectorAll('[contenteditable]');
+      editables.forEach(function(el){ el.removeAttribute('contenteditable'); });
+
+      localStorage.setItem('quotation_saved_html', document.documentElement.outerHTML);
+
+      // Re-enable
+      editables.forEach(function(el){ el.setAttribute('contenteditable','true'); el.setAttribute('spellcheck','false'); });
+
+      showToast('✓ Edits saved — will restore on next open');
+    } catch(err) {
+      showToast('⚠ Could not save (storage unavailable)');
+    }
+  });
+
+  // Print button
+  document.getElementById('btn-print-edits').addEventListener('click', function () {
+    disableEditMode();
+    setTimeout(function(){ window.print(); }, 200);
+  });
+
+  // Exit button
+  document.getElementById('btn-exit-edit').addEventListener('click', function () {
+    disableEditMode();
+  });
+
+  // On load — restore saved HTML if present
+  try {
+    var saved = localStorage.getItem('quotation_saved_html');
+    if (saved) {
+      // Only restore body content, not scripts
+      var parser = new DOMParser();
+      var savedDoc = parser.parseFromString(saved, 'text/html');
+      // Restore each .page element's innerHTML
+      var savedPages = savedDoc.querySelectorAll('.page');
+      var currentPages = document.querySelectorAll('.page');
+      savedPages.forEach(function(sp, i){
+        if (currentPages[i]) currentPages[i].innerHTML = sp.innerHTML;
+      });
+      lucide.createIcons();
+    }
+  } catch(e) {}
+
+})();
+</script>
+</body>
+</html>
